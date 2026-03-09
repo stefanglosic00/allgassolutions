@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALL GAS Solutions SRL - Instalatii gaze naturale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1f3c;
+      --navy-mid: #1a3461;
+      --gold: #f5b800;
+      --gold-dark: #d9a200;
+      --white: #ffffff;
+      --off-white: #f6f8fc;
+      --text-dark: #0d1f3c;
+      --text-muted: #5a6a84;
+      --border: #dce4ef;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* Fix for iOS white border */
+    html, body {
+      font-family: 'Barlow', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: var(--promo-height, 40px); left: 0; right: 0; z-index: 100;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 72px;
+      box-shadow: 0 2px 20px rgba(0,0,0,.35);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { height: 48px; width: 48px; object-fit: contain; border-radius: 50%; }
+    .nav-brand { display: flex; flex-direction: column; line-height: 1.1; }
+    .nav-brand span:first-child {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: 1.15rem; color: var(--white); letter-spacing: .04em;
+    }
+    .nav-brand span:last-child {
+      font-size: .7rem; font-weight: 400; color: var(--gold);
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .nav-links a {
+      color: rgba(255,255,255,.78); text-decoration: none;
+      font-size: .9rem; font-weight: 500; letter-spacing: .02em; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--navy) !important;
+      font-weight: 700 !important; padding: 9px 20px; border-radius: 4px;
+      transition: background .2s, transform .15s !important; display: inline-block;
+    }
+    .nav-cta:hover { background: var(--gold-dark) !important; transform: translateY(-1px); }
+
+    /* HAMBURGER MENU */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      z-index: 101;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; overflow: hidden;
+      background: var(--navy); padding: 72px 0 80px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('hero.jpg');
+      background-size: cover; background-position: center; opacity: .25;
+    }
+    .hero-diagonal {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 100px; background: var(--off-white);
+      clip-path: polygon(0 100%, 100% 100%, 100% 0);
+    }
+    @media (max-width: 768px) {
+      .hero-diagonal {
+        height: 60px;
+        clip-path: polygon(0 100%, 100% 100%, 100% 15%);
+      }
+    }
+    .hero-content {
+      position: relative; z-index: 2; padding: 0 5vw;
+      max-width: 800px; animation: fadeUp .8s ease both;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(245,184,0,.12); border: 1px solid rgba(245,184,0,.3);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: .75rem; font-weight: 600; color: var(--gold);
+      letter-spacing: .12em; text-transform: uppercase; margin-bottom: 22px;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--gold); display: block;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--white); line-height: 1.1; margin-bottom: 18px;
+    }
+    .hero h1 .highlight { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.15rem; color: rgba(255,255,255,.8); font-weight: 300;
+      line-height: 1.7; margin-bottom: 36px; max-width: 600px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--navy);
+      font-family: 'Barlow', sans-serif; font-weight: 700; font-size: .95rem;
+      padding: 13px 28px; border-radius: 4px; text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,184,0,.3); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.35); color: var(--white);
+      font-family: 'Barlow', sans-serif; font-weight: 600; font-size: .95rem;
+      padding: 11px 24px; border-radius: 4px; text-decoration: none;
+      transition: border-color .2s, background .2s;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(245,184,0,.08); color: var(--gold); }
+    .hero-stats {
+      position: absolute; right: 5vw; bottom: 130px;
+      display: flex; flex-direction: column; gap: 20px;
+      z-index: 2; animation: fadeUp .8s .2s ease both;
+    }
+    .stat-card {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px); border-radius: 8px;
+      padding: 18px 24px; text-align: center; min-width: 140px;
+    }
+    .stat-card .stat-num {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 2.4rem;
+      font-weight: 800; color: var(--gold); line-height: 1;
+    }
+    .stat-card .stat-label {
+      font-size: .72rem; color: rgba(255,255,255,.6);
+      text-transform: uppercase; letter-spacing: .1em; margin-top: 4px;
+    }
+
+    /* SECTION BASE */
+    section { padding: 90px 5vw; }
+    .section-tag {
+      font-size: .72rem; font-weight: 700; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--gold-dark);
+      margin-bottom: 12px; display: block;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--navy); line-height: 1.1; margin-bottom: 16px;
+    }
+    .section-lead { font-size: 1rem; color: var(--text-muted); line-height: 1.75; max-width: 580px; }
+    .divider-gold { width: 52px; height: 4px; background: var(--gold); border-radius: 2px; margin: 18px 0 36px; }
+
+    /* ABOUT */
+    #despre { background: var(--off-white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-image-wrap { position: relative; }
+    .about-image-wrap img { width: 100%; height: 460px; object-fit: cover; border-radius: 6px; display: block; }
+    .about-badge {
+      position: absolute; bottom: -24px; right: -24px;
+      background: var(--navy); border-radius: 8px;
+      padding: 22px 28px; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; box-shadow: 0 12px 40px rgba(13,31,60,.3);
+    }
+    .about-badge .big { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 2.8rem; color: var(--gold); line-height: 1; }
+    .about-badge .small { font-size: .7rem; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: .1em; text-align: center; }
+    .about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    .pillar { display: flex; align-items: flex-start; gap: 14px; padding: 18px; background: var(--white); border-radius: 6px; border-left: 3px solid var(--gold); }
+    .pillar svg { flex-shrink: 0; color: var(--gold-dark); margin-top: 2px; }
+    .pillar-text h4 { font-weight: 700; font-size: .92rem; color: var(--navy); margin-bottom: 3px; }
+    .pillar-text p { font-size: .8rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* SERVICES - Fixed Grid for Desktop */
+    #servicii { background: var(--white); padding-bottom: 60px; }
+    .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 44px; flex-wrap: wrap; gap: 20px; }
+    .services-track-wrap { margin: 0; overflow: visible; }
+    .services-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      padding: 0;
+    }
+    .service-card {
+      background: var(--off-white); border-radius: 8px; overflow: hidden;
+      transition: transform .25s, box-shadow .25s; border: 1px solid var(--border);
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(13,31,60,.12); }
+    .service-card:hover .service-icon-wrap { background: var(--gold); }
+    .service-card:hover .service-icon-wrap svg { color: var(--navy); }
+    .service-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .service-body { padding: 24px; }
+    .service-icon-wrap {
+      width: 46px; height: 46px; background: var(--navy); border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px; transition: background .25s;
+    }
+    .service-icon-wrap svg { color: var(--gold); }
+    .service-body h3 {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 1.2rem; color: var(--navy); margin-bottom: 8px;
+      text-transform: uppercase; letter-spacing: .03em;
+    }
+    .service-body p { font-size: .87rem; color: var(--text-muted); line-height: 1.65; }
+
+    .scroll-hint { display: none; } /* Hidden on desktop */
+    .scroll-arrow { display: flex; align-items: center; animation: nudge 1.8s ease-in-out infinite; }
+    .scroll-arrow svg { color: var(--gold-dark); }
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); opacity: .7; }
+      40%        { transform: translateX(7px); opacity: 1; }
+      70%        { transform: translateX(-3px); opacity: .8; }
+    }
+
+    /* WHY */
+    #de-ce-noi { background: var(--navy); position: relative; overflow: hidden; }
+    #de-ce-noi::before {
+      content: ''; position: absolute; top: -60px; right: -60px;
+      width: 420px; height: 420px; border-radius: 50%;
+      background: rgba(245,184,0,.05); pointer-events: none;
+    }
+    #de-ce-noi .section-tag { color: var(--gold); }
+    #de-ce-noi .section-title { color: var(--white); }
+    #de-ce-noi .section-lead { color: rgba(255,255,255,.6); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .why-list { display: flex; flex-direction: column; gap: 20px; margin-top: 16px; }
+    .why-item { display: flex; align-items: flex-start; gap: 18px; }
+    .why-icon {
+      width: 44px; height: 44px; background: rgba(245,184,0,.1);
+      border: 1px solid rgba(245,184,0,.25); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .why-icon svg { color: var(--gold); }
+    .why-item-text h4 { font-weight: 700; font-size: .97rem; color: var(--white); margin-bottom: 4px; }
+    .why-item-text p { font-size: .85rem; color: rgba(255,255,255,.55); line-height: 1.6; }
+    .why-image { position: relative; }
+    .why-image img { width: 100%; height: 480px; object-fit: cover; border-radius: 8px; display: block; }
+    .why-cert {
+      position: absolute; top: 24px; left: -20px;
+      background: var(--gold); border-radius: 8px; padding: 16px 20px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.3);
+    }
+    .why-cert svg { color: var(--navy); flex-shrink: 0; }
+    .why-cert-text { font-size: .78rem; font-weight: 700; color: var(--navy); line-height: 1.3; }
+
+    /* CONTACT */
+    #contact { background: var(--off-white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
+    .contact-cards { display: flex; flex-direction: column; gap: 14px; margin-top: 36px; }
+    .contact-card {
+      display: flex; align-items: center; gap: 20px;
+      background: var(--white); border-radius: 8px; padding: 18px 22px;
+      border: 1px solid var(--border); text-decoration: none;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .contact-card:hover { border-color: var(--gold); box-shadow: 0 6px 24px rgba(13,31,60,.1); transform: translateX(4px); }
+    .contact-card-icon {
+      width: 44px; height: 44px; background: var(--navy); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .contact-card-icon svg { color: var(--gold); }
+    .contact-card-info .label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--text-muted); margin-bottom: 3px; }
+    .contact-card-info .value { font-weight: 700; font-size: .97rem; color: var(--navy); }
+
+    .schedule-block { margin-top: 24px; }
+    .schedule-title { font-weight: 700; font-size: .8rem; color: var(--navy); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
+    .schedule-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: .87rem; border-bottom: 1px solid var(--border); }
+    .schedule-row .day { color: var(--text-muted); }
+    .schedule-row .hours { font-weight: 600; color: var(--navy); }
+    .schedule-row .hours.closed { color: #c0392b; }
+
+    /* form */
+    .form-section-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 1.4rem; color: var(--navy); margin-bottom: 20px;
+    }
+    .form-group { margin-bottom: 15px; }
+    .form-group label {
+      display: block; font-size: .75rem; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: 5px;
+      font-family: 'Barlow', sans-serif; font-size: .93rem; color: var(--text-dark);
+      background: var(--white); transition: border-color .2s, box-shadow .2s;
+      outline: none; appearance: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,184,0,.12); }
+    .form-group textarea { resize: vertical; min-height: 105px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .btn-submit {
+      width: 100%; padding: 13px; background: var(--navy); color: var(--white);
+      font-family: 'Barlow', sans-serif; font-weight: 700; font-size: .97rem;
+      border: none; border-radius: 5px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background .2s, transform .15s; margin-top: 4px;
+    }
+    .btn-submit:hover { background: var(--navy-mid); transform: translateY(-1px); }
+    .form-success {
+      display: none; background: #eafaf1; border: 1.5px solid #2ecc71;
+      border-radius: 6px; padding: 14px 18px; font-size: .9rem;
+      color: #1a7a45; font-weight: 600; margin-top: 12px; text-align: center;
+    }
+
+    /* MAP full-width */
+    .map-full { width: 100%; height: 380px; display: block; }
+    .map-full iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* FOOTER */
+    footer { background: var(--navy); padding: 52px 5vw 28px; }
+    .footer-top {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 48px; padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .footer-brand img { height: 44px; width: 44px; object-fit: contain; border-radius: 50%; }
+    .footer-brand-text .name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--white); }
+    .footer-brand-text .tagline { font-size: .72rem; color: rgba(255,255,255,.45); }
+    .footer-desc { font-size: .84rem; color: rgba(255,255,255,.45); line-height: 1.7 max-width: 280px; }
+    .footer-col-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .85rem;
+      text-transform: uppercase; letter-spacing: .14em; color: var(--gold); margin-bottom: 18px;
+    }
+    .footer-nav { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-nav a {
+      font-size: .87rem; color: rgba(255,255,255,.55); text-decoration: none;
+      transition: color .2s; display: flex; align-items: center; gap: 8px;
+    }
+    .footer-nav a::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .footer-nav a:hover { color: var(--white); }
+    .footer-contact-list { display: flex; flex-direction: column; gap: 12px; }
+    .footer-contact-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: .87rem; color: rgba(255,255,255,.55);
+      text-decoration: none; transition: color .2s;
+    }
+    .footer-contact-item svg { color: var(--gold); flex-shrink: 0; }
+    a.footer-contact-item:hover { color: var(--white); }
+    
+    .footer-bottom {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; padding-top: 24px; text-align: center;
+    }
+    .footer-copy { font-size: .78rem; color: rgba(255,255,255,.35); }
+    .footer-powered {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .78rem; color: rgba(255,255,255,.35);
+      text-decoration: none; transition: opacity .2s;
+    }
+    .footer-powered:hover { opacity: .75; }
+    .footer-powered img {
+      height: 20px; width: auto;
+      filter: brightness(0) invert(1); opacity: .4;
+      transition: opacity .2s;
+    }
+    .footer-powered:hover img { opacity: .8; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .hero-stats { display: none; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-image img { height: 300px; }
+      .why-cert { left: 0; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      
+      /* Activeaza comportamentul de scroll la cardurile de servicii pe mobil si tableta */
+      .services-track-wrap { overflow: hidden; margin: 0 -5vw; }
+      .services-track {
+        display: flex; gap: 28px; overflow-x: auto;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; 
+        padding: 0 5vw 20px 5vw;
+        scroll-padding-left: 5vw;
+        cursor: grab;
+      }
+      .services-track::-webkit-scrollbar { display: none; }
+      .service-card { flex: 0 0 calc(50% - 14px); scroll-snap-align: start; min-width: 280px; }
+      .scroll-hint { 
+        display: flex; align-items: center; justify-content: center; 
+        gap: 14px; margin-top: 30px; font-size: .8rem; font-weight: 600; 
+        color: var(--text-muted); letter-spacing: .1em; text-transform: uppercase; user-select: none;
+      }
+    }
+    @media (max-width: 800px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-badge { right: 0; }
+      
+      .hero { min-height: auto; padding: 130px 0 80px; } 
+
+      .hamburger { display: block; }
+      .nav-links {
+        position: fixed; top: 72px; right: -100%; 
+        width: 100%; height: calc(100vh - 72px);
+        background: var(--navy); flex-direction: column; 
+        padding: 40px 20px; transition: right 0.3s ease;
+        border-top: 1px solid rgba(255,255,255,0.1);
+      }
+      .nav-links.active { right: 0; }
+      .nav-links a { font-size: 1.2rem; }
+      
+      section { padding: 60px 6vw; }
+      .hero-content { padding: 0 6vw; }
+      
+      /* Ajustari carduri servicii pe mobil mic */
+      .services-track-wrap { margin: 0 -6vw; }
+      .services-track { padding: 0 6vw 20px 6vw; scroll-padding-left: 6vw; gap: 16px; }
+      .service-card { flex: 0 0 85vw; min-width: auto; }
+      
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* Promo Bar Variables & Body Offset */
+    :root {
+      --promo-height: 40px;
+      --promo-safe-top: env(safe-area-inset-top, 0px);
+      --promo-total: calc(var(--promo-height) + var(--promo-safe-top));
+    }
+    body { 
+      padding-top: var(--promo-total); 
+    }
+
+    /* Promo Bar Styles */
+    .promo-bar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;
+      background-color: #FDE047; color: #422006; height: var(--promo-height);
+      padding-top: var(--promo-safe-top); box-sizing: content-box; font-size: 13.5px; font-weight: 500;
+    }
+    .promo-container { height: 100%; max-width: 1240px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; }
+    .promo-desktop { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 15px; }
+    .promo-text { white-space: nowrap; }
+    .promo-text a { color: #854d0e; font-weight: 600; transition: color 0.2s; text-decoration: none;}
+    .promo-text a:hover { color: #a16207; }
+    .promo-btn {
+      background-color: #ca8a04; color: white; padding: 5px 14px; text-decoration: none;
+      border-radius: 20px; font-size: 13px; font-weight: 600; transition: all 0.3s;
+    }
+    .promo-btn:hover { background-color: #a16207; transform: scale(1.05); }
+
+    /* Promo Bar Mobile Styles */
+    .promo-mobile { display: none; width: 100%; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
+    .promo-mobile .truncate { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .promo-mobile .no-wrap { white-space: nowrap; flex-shrink: 0; }
+    .promo-mobile a { color: #854d0e; font-weight: 600; flex-shrink: 0; text-decoration: none;}
+
+    @media (max-width: 768px) {
+      .promo-desktop { display: none; }
+      .promo-mobile { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="promo-bar">
+    <div class="promo-container">
+        <div class="promo-desktop">
+            <span class="promo-text">
+                Concept demo • Conținut orientativ • Dezvoltat de sky.ro •
+                <a href="mailto:dan.trifan@sky.ro">dan.trifan@sky.ro</a> •
+                <a href="tel:+40720088880">+4 0720 088 880</a>
+            </span>
+            <a href="https://wa.me/40720088880" target="_blank" rel="noopener noreferrer" class="promo-btn">WhatsApp</a>
+        </div>
+        <div class="promo-mobile">
+            <div class="truncate">Concept demo</div>
+            <div class="no-wrap">Dezvoltat de sky.ro</div>
+            <a href="tel:+40720088880">+4 0720 088 880</a>
+        </div>
+    </div>
+</div>
+
+<a href="https://wa.me/40720088880" target="_blank" rel="noopener noreferrer" aria-label="Chat pe WhatsApp" style="position: fixed; bottom: 24px; right: 24px; z-index: 50; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; background-color: #25D366; color: white; border-radius: 9999px; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); transition: all 0.3s;" onmouseover="this.style.transform='scale(1.1)';" onmouseout="this.style.transform='scale(1)';">
+    <svg viewBox="0 0 24 24" fill="currentColor" style="width: 32px; height: 32px;">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+</a>
+
+  <nav>
+    <a href="#" class="nav-logo">
+      <img src="logo.PNG" alt="ALL GAS Solutions logo" />
+      <div class="nav-brand">
+        <span>ALL GAS Solutions SRL</span>
+        <span>25 ani de experienta</span>
+      </div>
+    </a>
+    
+    <button class="hamburger" id="hamburgerBtn" aria-label="Deschide meniul">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#despre">Despre noi</a></li>
+      <li><a href="#servicii">Servicii</a></li>
+      <li><a href="#de-ce-noi">De ce noi</a></li>
+      <li><a href="#contact" class="nav-cta">Contacteaza-ne</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="acasa">
+    <div class="hero-bg"></div>
+    <div class="hero-diagonal"></div>
+    <div class="hero-content">
+      <h1>
+        Lucrari <span class="highlight">fara compromis</span>.<br>
+        Siguranta, calitate, seriozitate.
+      </h1>
+      <p class="hero-sub">
+        Servicii complete de instalatii gaze naturale pentru locuinte, spatii comerciale si obiective industriale. Proiectare, executie, verificari si interventii rapide.
+      </p>
+      <div class="hero-actions">
+        <a href="tel:0772177853" class="btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          0772 177 853
+        </a>
+        <a href="#servicii" class="btn-outline">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Serviciile noastre
+        </a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card"><div class="stat-num">25+</div><div class="stat-label">Ani de experienta</div></div>
+      <div class="stat-card"><div class="stat-num">ANRE</div><div class="stat-label">Autorizatie nationala</div></div>
+      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">Lucrari conforme</div></div>
+    </div>
+  </section>
+
+  <section id="despre">
+    <div class="about-grid reveal">
+      <div class="about-image-wrap">
+        <img src="desprenoi.jpg" alt="Inginer inspectand o instalatie tehnica" />
+        <div class="about-badge">
+          <span class="big">25</span>
+          <span class="small">ani de<br />experienta</span>
+        </div>
+      </div>
+      <div>
+        <span class="section-tag">Despre noi</span>
+        <h2 class="section-title">O companie autorizata pe care te poti baza</h2>
+        <div class="divider-gold"></div>
+        <p class="section-lead">
+          Suntem autorizati in toate domeniile gazelor naturale, atat la nivel de firma, cat si prin personalul nostru calificat si certificat. De-a lungul activitatii noastre, am realizat lucrari pentru clienti rezidentiali, comerciali si industriali, punand accent pe profesionalism, seriozitate si respectarea celor mai inalte standarde de siguranta.
+        </p>
+        <p class="section-lead" style="margin-top:14px;">
+          Echipa noastra este formata din specialisti cu vasta experienta practica, pregatiti sa gestioneze proiecte de orice complexitate. Siguranta si satisfactia clientului sunt prioritatile noastre.
+        </p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div class="pillar-text"><h4>Siguranta garantata</h4><p>Respectam toate normele tehnice si prescriptiile de siguranta.</p></div>
+          </div>
+          <div class="pillar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div class="pillar-text"><h4>Materiale certificate</h4><p>Folosim exclusiv materiale omologate si certificate.</p></div>
+          </div>
+          <div class="pillar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div class="pillar-text"><h4>Interventii prompte</h4><p>Raspundem rapid la orice solicitare sau urgenta.</p></div>
+          </div>
+          <div class="pillar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div class="pillar-text"><h4>Relatii de durata</h4><p>Construim parteneriate pe termen lung cu clientii nostri.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicii">
+    <div class="services-header reveal">
+      <div>
+        <span class="section-tag">Ce facem</span>
+        <h2 class="section-title">Servicii complete pentru siguranta ta</h2>
+        <div class="divider-gold" style="margin-bottom:0;"></div>
+      </div>
+      
+    </div>
+
+    <div class="services-track-wrap">
+      <div class="services-track" id="servicesTrack">
+        <div class="service-card">
+          <img class="service-img" src="racordare.jpg" alt="Detaliu racordare conducte gaze galbene" />
+          <div class="service-body">
+            <div class="service-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m0 0l3-3m-3 3L9 5M2 12h6m0 0l-3 3m3-3l-3-3m16 3h-6m0 0l3 3m-3-3l3-3M12 22v-6m0 0l3 3m-3-3l-3 3"/></svg>
+            </div>
+            <h3>Racordare</h3>
+            <p>Realizam racorduri la reteaua de gaze naturale pentru locuinte, spatii comerciale si obiective industriale, respectand toate cerintele operatorului de distributie.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <img class="service-img" src="photo-1503387762-592deb58ef4e.avif" alt="Proiectare arhitecturala instalatii" />
+          <div class="service-body">
+            <div class="service-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <h3>Proiectare si montaj</h3>
+            <p>Proiectam si executam instalatii de gaze naturale complete, dimensionam corect conductele, alegem materialele adecvate si respectam normativele tehnice in vigoare.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <img class="service-img" src="verificari.jpg" alt="Manometru pentru verificarea presiunii la gaze" />
+          <div class="service-body">
+            <div class="service-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Verificari si revizii</h3>
+            <p>Efectuam verificari si revizii tehnice periodice obligatorii, inclusiv probe de presiune si etanseitate, pentru a asigura functionarea sigura a instalatiei.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <img class="service-img" src="interventii.jpg" alt="Scule și intervenție rapidă la instalații" />
+          <div class="service-body">
+            <div class="service-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Interventii rapide</h3>
+            <p>Raspundem prompt la orice avarie sau urgenta. Echipa noastra intervine rapid pentru remedierea defectiunilor si asigurarea securitatii utilizatorilor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint reveal">
+      <div class="scroll-arrow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </div>
+      <span>Exploreaza toate serviciile</span>
+      <div class="scroll-arrow" style="animation-delay:.2s;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="de-ce-noi">
+    <div class="why-grid">
+      <div class="reveal">
+        <span class="section-tag">De ce sa ne alegi</span>
+        <h2 class="section-title">Experienta si autorizare la cel mai inalt nivel</h2>
+        <div class="divider-gold"></div>
+        <p class="section-lead">
+          O executie realizata profesionist garanteaza siguranta utilizatorilor, functionarea eficienta a echipamentelor si conformitatea legala a instalatiei.
+        </p>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="why-item-text"><h4>Autorizatie ANRE valabila</h4><p>Compania si personalul nostru detin toate autorizatiile necesare emise de Autoritatea Nationala de Reglementare in domeniul Energiei.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="why-item-text"><h4>25 de ani de experienta practica</h4><p>Am gestionat proiecte rezidentiale, comerciale si industriale de toate dimensiunile si gradele de complexitate.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="why-item-text"><h4>Documentatie tehnica completa</h4><p>Livram toate documentele de receptie si asiguram conformitatea legala a fiecarei lucrari executate.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div class="why-item-text"><h4>Suport post-executie</h4><p>Ramanem alaturi de clientii nostri si dupa finalizarea lucrarii, oferind asistenta tehnica si interventii rapide.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="why-image reveal">
+        <img src="decesanealegi.jpg" alt="Doi ingineri analizând planurile instalației" />
+        <div class="why-cert">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <div class="why-cert-text">Autorizat ANRE<br />Toate domeniile</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="section-tag">Contact</span>
+        <h2 class="section-title">Contacteaza-ne acum</h2>
+        <div class="divider-gold"></div>
+        <p class="section-lead">Suntem disponibili sa raspundem oricarei solicitari. Contacteaza-ne telefonic sau prin email si iti vom oferi toate informatiile necesare.</p>
+        <div class="contact-cards">
+          <a href="tel:0772177853" class="contact-card">
+            <div class="contact-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div class="contact-card-info"><div class="label">Telefon</div><div class="value">0772 177 853</div></div>
+          </a>
+          <a href="mailto:officeallgas@gmail.com" class="contact-card">
+            <div class="contact-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div class="contact-card-info"><div class="label">Email</div><div class="value">officeallgas@gmail.com</div></div>
+          </a>
+        </div>
+        <div class="schedule-block">
+          <div class="schedule-title">Program de lucru</div>
+          <div class="schedule-row"><span class="day">Luni - Vineri</span><span class="hours">08:00 - 17:00</span></div>
+          <div class="schedule-row"><span class="day">Sambata</span><span class="hours">08:00 - 13:00</span></div>
+          <div class="schedule-row"><span class="day">Duminica</span><span class="hours closed">Inchis</span></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="form-section-title">Trimite-ne un mesaj</div>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group"><label for="fname">Prenume</label><input type="text" id="fname" placeholder="Ion" required /></div>
+            <div class="form-group"><label for="lname">Nume</label><input type="text" id="lname" placeholder="Popescu" required /></div>
+          </div>
+          <div class="form-group"><label for="femail">Adresa de email</label><input type="email" id="femail" placeholder="ion.popescu@email.com" required /></div>
+          <div class="form-group"><label for="fphone">Telefon</label><input type="tel" id="fphone" placeholder="07XX XXX XXX" /></div>
+          <div class="form-group">
+            <label for="fserviciu">Serviciu solicitat</label>
+            <select id="fserviciu">
+              <option value="">Selecteaza un serviciu</option>
+              <option>Racordare la reteaua de gaze</option>
+              <option>Proiectare si montaj instalatie</option>
+              <option>Verificare si revizie tehnica</option>
+              <option>Interventie urgenta</option>
+              <option>Altele</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="fmesaj">Mesaj</label><textarea id="fmesaj" placeholder="Descrie pe scurt ce ai nevoie..."></textarea></div>
+          <button type="submit" class="btn-submit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Trimite mesajul
+          </button>
+          <div class="form-success" id="formSuccess">
+            Multumim! Mesajul tau a fost trimis. Te vom contacta in cel mai scurt timp.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="map-full">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2583.7901656034987!2d21.910781176197546!3d47.05418267114452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474647c5b4f958a7%3A0xfa1f19335402c6d4!2sStrada%20Episcop%20Doctor%20Vasile%20Coman%203%2C%20Bl.%202%2C%20Sc.%20A%2BB%2C%20Ap.%20B3%2C%20410178%20Oradea!5e1!3m2!1sen!2sro!4v1773049499426!5m2!1sen!2sro" 
+      width="400" 
+      height="300" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Locatie ALL GAS Solutions">
+    </iframe>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <img src="logo.PNG" alt="ALL GAS Solutions" />
+          <div class="footer-brand-text">
+            <div class="name">ALL GAS Solutions SRL</div>
+            <div class="tagline">Lucrari fara compromis.</div>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Companie autorizata ANRE cu peste 25 de ani de experienta in proiectarea, executia si mentenanta instalatiilor de gaze naturale pentru clienti rezidentiali, comerciali si industriali din Bucuresti si imprejurimi.
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigare</div>
+        <ul class="footer-nav">
+          <li><a href="#despre">Despre noi</a></li>
+          <li><a href="#servicii">Servicii</a></li>
+          <li><a href="#de-ce-noi">De ce noi</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Date de contact</div>
+        <div class="footer-contact-list">
+          <a href="tel:0772177853" class="footer-contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            0772 177 853
+          </a>
+          <a href="mailto:officeallgas@gmail.com" class="footer-contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            officeallgas@gmail.com
+          </a>
+          <span class="footer-contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Luni - Vineri: 08:00 - 17:00
+          </span>
+          <span class="footer-contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Sambata: 08:00 - 13:00
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 ALL GAS Solutions SRL. Toate drepturile rezervate.</div>
+      <a href="https://sky.ro" target="_blank" rel="noopener" class="footer-powered">
+        Crafted in the clouds by
+        <img src="skyro.png" alt="sky.ro" />
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(el => obs.observe(el));
+
+    // Nav highlight & Hamburger Menu
+    const sections = document.querySelectorAll('section[id]');
+    const navLinksContainer = document.getElementById('navLinks');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+
+    // Toggle Mobile Menu
+    hamburgerBtn.addEventListener('click', () => {
+      navLinksContainer.classList.toggle('active');
+    });
+
+    // Close menu when a link is clicked
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (navLinksContainer.classList.contains('active')) {
+          navLinksContainer.classList.remove('active');
+        }
+      });
+    });
+
+    // Highlight current section on scroll
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+      navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : ''; });
+    });
+
+    // Drag to scroll service cards (functioneaza cand ecranul e mai mic si exista scroll)
+    const track = document.getElementById('servicesTrack');
+    let isDown = false, startX, scrollLeft;
+    track.addEventListener('mousedown', e => { isDown = true; track.classList.add('grabbing'); startX = e.pageX - track.offsetLeft; scrollLeft = track.scrollLeft; });
+    track.addEventListener('mouseleave', () => { isDown = false; track.classList.remove('grabbing'); });
+    track.addEventListener('mouseup', () => { isDown = false; track.classList.remove('grabbing'); });
+    track.addEventListener('mousemove', e => { if (!isDown) return; e.preventDefault(); const x = e.pageX - track.offsetLeft; track.scrollLeft = scrollLeft - (x - startX) * 1.2; });
+
+    // Contact form
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.disabled = true; btn.innerHTML = 'Se trimite...';
+      setTimeout(() => {
+        document.getElementById('formSuccess').style.display = 'block';
+        btn.style.display = 'none';
+        e.target.reset();
+      }, 900);
+    }
+  </script>
+</body>
+</html>
